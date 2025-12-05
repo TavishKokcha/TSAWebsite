@@ -1,0 +1,179 @@
+:root{
+  --bg:#0f172a; /* deep slate */
+  --alt:#111827; /* darker section */
+  --text:#e5e7eb; /* light gray */
+  --muted:#9ca3af; /* muted */
+  --brand:#2563eb; /* blue */
+  --brand-2:#f59e0b; /* gold */
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;color:var(--text);background:var(--bg);}
+img{max-width:100%;display:block;border-radius:14px}
+a{color:inherit;text-decoration:none}
+.container{max-width:1080px;margin:auto;padding:0 20px}
+.section{padding:64px 0}
+.section.alt{background:var(--alt)}
+.bullets{line-height:1.8}
+
+/* Header */
+.site-header{position:sticky;top:0;background:rgba(15,23,42,.85);backdrop-filter:saturate(140%) blur(8px);z-index:10;border-bottom:1px solid rgba(229,231,235,.08)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.5px}
+.nav .menu{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+.menu-toggle{display:none}
+.nav a{padding:10px 12px;border-radius:10px}
+.nav a:hover,.btn.primary{background:var(--brand);}
+
+/* Hero */
+.hero{padding:80px 0}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero h2{font-size:40px;line-height:1.1;margin:.2em 0}
+.cta-buttons{display:flex;gap:12px;margin-top:16px}
+.btn{display:inline-block;border:1px solid rgba(229,231,235,.2);padding:10px 14px;border-radius:12px}
+.btn.primary{border:none;color:white}
+
+/* Timeline */
+.timeline{margin-top:18px}
+#yearSlider{width:100%}
+.timeline-year{margin-top:6px;color:var(--brand-2);font-weight:700}
+.timeline-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(229,231,235,.08);padding:14px;border-radius:14px}
+.card h3{margin:.2em 0 .4em}
+.card p{color:var(--muted)}
+
+/* Grids */
+.grid{display:grid;gap:16px}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.flip{perspective:1000px}
+.flip-inner{position:relative;transform-style:preserve-3d;transition:transform .6s}
+.flip:hover .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:relative;backface-visibility:hidden}
+.flip-back{position:absolute;inset:0;transform:rotateY(180deg);padding:14px}
+
+/* About */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.contact label{display:block;margin-bottom:10px}
+.contact input,.contact textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(229,231,235,.2);background:rgba(255,255,255,.04);color:var(--text)}
+
+/* Footer */
+.site-footer{border-top:1px solid rgba(229,231,235,.08);padding:20px 0;text-align:center;background:var(--alt)}
+
+/* Modal */
+dialog{border:none;border-radius:16px;padding:0;max-width:860px;width:92%;background:var(--bg)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#modalContent{padding:18px}
+.close{position:absolute;right:10px;top:6px;font-size:28px;background:none;border:none;color:#fff;cursor:pointer}
+
+/* Small screens */
+@media (max-width:900px){
+  .hero-inner,.about{grid-template-columns:1fr}
+  .menu-toggle{display:block;background:none;border:1px solid rgba(229,231,235,.25);border-radius:10px;padding:6px 10px;color:#fff}
+  .nav .menu{display:none;position:absolute;right:20px;top:60px;background:var(--alt);padding:12px;border-radius:12px;border:1px solid rgba(229,231,235,.1);flex-direction:column}
+  .nav .menu.show{display:flex}
+}
+
+/* Accessibility */
+.skip{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{left:10px;top:10px;width:auto;height:auto;padding:8px;background:var(--brand);color:white;border-radius:10px}
+
+/* Print styles: show only the #summary section when printing */
+#summary{display:none}
+@media print{
+  body{background:white;color:black;font-size:12pt}
+  .site-header,.site-footer,#home,#journey,#innovation,#leaders,#arts,#voices,#map,#about,#modal{display:none !important}
+  #summary{display:block !important}
+  a{color:black;text-decoration:none}
+  .card{background:white;border:1px solid #ccc}
+}
+
+@media print {
+  body{background:white;color:black}
+  .site-header,.site-footer{display:none}
+  .cards.sources .card { background: white; border: 1px solid #ccc; }
+}
+
+/* --- Fix long menu items wrapping --- */
+.nav .menu {
+  flex-wrap: nowrap;             /* keep all items on one line */
+  white-space: nowrap;           /* prevent breaking inside link text */
+  overflow-x: auto;              /* allow sideways scroll if needed */
+  scrollbar-width: none;         /* hide scrollbar (Firefox) */
+}
+.nav .menu::-webkit-scrollbar {
+  display: none;                 /* hide scrollbar (Chrome/Safari) */
+}
+
+/* Optional: make nav text slightly smaller on narrow screens */
+@media (max-width: 1100px) {
+  .nav .menu a {
+    font-size: 0.95rem;
+    padding: 8px 10px;
+  }
+}
+
+/* Optional: extra padding for wide links like "Albert E. Meyzeek" */
+.nav .menu li a {
+  display: inline-block;
+  min-width: fit-content;
+}
+
+/* --- Smart 'More' dropdown for overflowed nav items --- */
+.nav { position: relative; }
+.nav .menu { flex-wrap: nowrap; white-space: nowrap; overflow: visible; }
+.nav .menu li { position: relative; }
+.more-btn {
+  background: none; border: 1px solid rgba(229,231,235,.25);
+  border-radius: 10px; padding: 8px 10px; color: inherit; cursor: pointer;
+}
+.more-menu {
+  position: absolute; right: 0; top: 42px; list-style: none; margin: 8px 0 0; padding: 8px;
+  background: var(--alt); border: 1px solid rgba(229,231,235,.12); border-radius: 12px;
+  min-width: 180px; display: none; z-index: 20;
+}
+.more-menu.show { display: block; }
+.more-menu li a { display: block; padding: 8px 10px; border-radius: 8px; }
+.more-menu li a:hover { background: var(--brand); color: #fff; }
+
+/* Hide dropdown when hamburger menu is used on small screens */
+@media (max-width: 900px){
+  #moreItem { display: none !important; }
+}
+
+/* Debate section chips & cards */
+.debate-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.debate-chip{
+  border:1px solid rgba(229,231,235,.25);
+  background:rgba(255,255,255,.04);
+  padding:6px 10px;border-radius:999px;cursor:pointer;
+}
+.debate-chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:transparent}
+.debate-meta{color:var(--muted);font-size:.95rem;margin-top:6px;line-height:1.6}
+.debate-badge{
+  display:inline-block;background:rgba(255,255,255,.06);
+  border:1px solid rgba(229,231,235,.12);padding:3px 8px;border-radius:999px;margin-right:6px
+}
+
+/* --- Larger, wide debate photos --- */
+.debate-card{
+  display: block;
+  padding-bottom: 12px;
+}
+
+.debate-photo{
+  width: 100%;
+  max-height: 400px;          /* Increase height */
+  object-fit: cover;
+  border-radius: 14px;
+  margin-top: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* Small screens: maintain aspect ratio */
+@media (max-width: 800px){
+  .debate-photo{
+    max-height: 300px;
+  }
+}
+
+

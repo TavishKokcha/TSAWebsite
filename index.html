@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Meyzeek — A Legacy of Innovation & Leadership</title>
+  <meta name="description" content="Celebrating Meyzeek's community story of innovation, leadership, and arts."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <h1 class="logo">Meyzeek</h1>
+      <nav aria-label="Primary" class="nav">
+        <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+        <ul id="menu" class="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#journey">Timeline</a></li>
+          <li><a href="#innovation">Innovation</a></li>
+          <li><a href="#debate">Debate</a></li>
+          <li><a href="#leaders">Leaders</a></li>
+          <li><a href="#arts">Arts</a></li>
+          <li><a href="#voices">Voices</a></li>
+          <li><a href="#map">Map</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="albert.html">Albert E. Meyzeek</a></li>
+          <li><a href="sources.html">Sources</a></li>
+            
+  <li class="more" id="moreItem" hidden>
+    <button class="more-btn" aria-haspopup="true" aria-expanded="false">More ▾</button>
+    <ul class="more-menu" id="moreMenu" role="menu"></ul>
+  </li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div>
+          <h2 id="hero-title">Empowering Minds. Building Leaders. Inspiring Change.</h2>
+          <p>Since its founding, Meyzeek has nurtured curiosity, leadership, and innovation in every student.</p>
+          <div class="cta-buttons">
+            <a class="btn primary" href="#journey">Explore Our Journey</a>
+            <a class="btn" href="#innovation">See Innovation</a>
+            <!-- <a class="btn" href="#summary" onclick="window.print()">Print Judge Summary</a> -->
+          </div>
+        </div>
+        <img src="assets/hero.jpg" alt="Students collaborating at Meyzeek"/>
+      </div>
+    </section>
+
+    <section id="journey" class="section" aria-labelledby="journey-title">
+      <div class="container">
+        <h2 id="journey-title">Our Journey — The Meyzeek Timeline</h2>
+        <p>Slide through the years to discover milestones that shaped our community.</p>
+        <div class="timeline">
+          <input id="yearSlider" type="range" min="0" max="0" value="0" aria-label="Timeline year selector"/>
+          <div class="timeline-year" aria-live="polite"><span id="yearLabel">—</span></div>
+          <div id="events" class="timeline-events" role="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="innovation" class="section alt" aria-labelledby="innovation-title">
+      <div class="container">
+        <h2 id="innovation-title">Innovation in Action</h2>
+        <p>Projects that showcase our STEM spirit and community impact.</p>
+        <div class="grid gallery" id="innovationGrid" role="list"></div>
+      </div>
+    </section>
+
+     <!-- DEBATE CHAMPIONSHIPS -->
+<section id="debate" class="section alt" aria-labelledby="debate-title">
+  <div class="container">
+    <h2 id="debate-title">Debate Championships — Year by Year</h2>
+    <p>Highlights from Meyzeek’s debate program across tournaments, speaker awards, and championship results.</p>
+
+    <!-- Year filter chips -->
+    <div id="debateFilters" class="debate-chips" role="toolbar" aria-label="Filter debate results by year">
+      <!-- chips auto-rendered by JS -->
+    </div>
+
+    <!-- Results grid -->
+    <div id="debateGrid" class="grid cards" role="list" aria-live="polite"></div>
+  </div>
+</section>
+
+    <section id="leaders" class="section" aria-labelledby="leaders-title">
+      <div class="container">
+        <h2 id="leaders-title">Leaders in the Making</h2>
+        <p>Clubs, service, and student leadership that shape our culture.</p>
+        <div class="grid cards" id="leaderCards" role="list"></div>
+      </div>
+    </section>
+
+   
+
+    <section id="arts" class="section alt" aria-labelledby="arts-title">
+      <div class="container">
+        <h2 id="arts-title">Arts & Harmony</h2>
+        <p>Creativity powers innovation — highlights from orchestra, art, and performance.</p>
+        <div class="grid gallery" id="artsGrid" role="list"></div>
+      </div>
+    </section>
+
+    <section id="voices" class="section" aria-labelledby="voices-title">
+      <div class="container">
+        <h2 id="voices-title">Voices of Meyzeek</h2>
+        <p>Click a tile to read or hear a story.</p>
+        <div class="grid cards" id="storyWall" role="list"></div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="section" aria-labelledby="map-title">
+      <div class="container">
+        <h2 id="map-title">Our Community Map</h2>
+        <p>Explore Meyzeek and nearby community project locations.</p>
+        <div class="card" style="padding:0">
+          <iframe title="Map showing Meyzeek Middle School and surroundings" style="width:100%;height:420px;border:0;border-radius:14px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Meyzeek%20Middle%20School%20Louisville%20KY&output=embed"></iframe>
+        </div>
+        <p style="color:var(--muted);margin-top:8px">Tip: Replace the map URL with your preferred coordinates or a My Maps layer highlighting project sites.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section alt" aria-labelledby="about-title">
+      <div class="container about">
+        <div>
+          <h2 id="about-title">About This Project</h2>
+          <p>This website was built for the TSA Website Design challenge to celebrate the Meyzeek community story.</p>
+          <ul class="bullets">
+            <li>Single-page layout for fast navigation</li>
+            <li>Interactive timeline, gallery, and story modals</li>
+            <li>Accessible markup (alt text, keyboard focus, ARIA live regions)</li>
+          </ul>
+        </div>
+        <form class="contact" onsubmit="event.preventDefault(); alert('Thanks! This demo form is not connected.');">
+          <h3>Contact</h3>
+          <label>Name <input required type="text"/></label>
+          <label>Email <input required type="email"/></label>
+          <label>Message <textarea required rows="4"></textarea></label>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+     <section id="summary" class="section" aria-labelledby="summary-title">
+      <div class="container">
+        <h2 id="summary-title">Judge Summary — Meyzeek: A Legacy of Innovation & Leadership</h2>
+        <p><strong>Purpose:</strong> Capture the essence of our community — how Meyzeek nurtures innovators and leaders through STEM, arts, and service.</p>
+        <h3>Interactive Elements</h3>
+        <ul class="bullets">
+          <li><strong>Timeline:</strong> Milestones from founding to present (curriculum, TSA, awards).</li>
+          <li><strong>Innovation Gallery:</strong> Clickable cards + modal details for flagship projects.</li>
+          <li><strong>Leadership Flip‑Cards:</strong> Clubs and community roles (Debate VP, Service, STEM lead).</li>
+          <li><strong>Arts Showcase:</strong> Orchestra and school performances.</li>
+          <li><strong>Community Map:</strong> Google Map embed of school and project sites.</li>
+        </ul>
+        <h3>Community Impact Highlights</h3>
+        <ul class="bullets">
+          <li>Student-led projects addressing safety (AI‑Guardian) and sustainability (AI Plant Doctor, Microplastics study).</li>
+          <li>Debate, service, and mentoring programs building communication and citizenship.</li>
+          <li>Arts participation (Chamber Orchestra – 2 years) reinforcing discipline and teamwork.</li>
+        </ul>
+        <h3>Accessibility & Tech</h3>
+        <ul class="bullets">
+          <li>Semantic HTML, alt text, keyboard‑friendly modals, high contrast palette.</li>
+          <li>Responsive layout, print‑optimized summary, no external JS frameworks required.</li>
+        </ul>
+        <h3>Team & Credits</h3>
+        <p>Student developer(s): [Your Names]. Advisor: [Teacher]. Media used with permission.</p>
+        <p><em>To print this page only:</em> use the <strong>Print Judge Summary</strong> button on Home or your browser’s Print (Ctrl/Cmd+P).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="yearNow"></span> Meyzeek Community Story • Built for TSA</small>
+    </div>
+  </footer>
+
+  <dialog id="modal" aria-label="Dialog"><button id="modalClose" class="close" aria-label="Close">×</button><div id="modalContent"></div></dialog>
+  <script src="script.js"></script>
+</body>
+</html>

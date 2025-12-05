@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sources & Attributions — Meyzeek Community Story</title>
+  <meta name="description" content="Citations and attributions for the Meyzeek Community Story website."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .cards.sources{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .cards.sources .card a{ text-decoration: underline; }
+    .muted{ color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <h1 class="logo">Meyzeek</h1>
+      <nav aria-label="Primary" class="nav">
+        <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+        <ul id="menu" class="menu">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#journey">Timeline</a></li>
+          <li><a href="index.html#innovation">Innovation</a></li>
+          <li><a href="index.html#leaders">Leaders</a></li>
+          <li><a href="index.html#arts">Arts</a></li>
+          <li><a href="index.html#voices">Voices</a></li>
+          <li><a href="index.html#map">Map</a></li>
+          <li><a href="albert.html">Albert E. Meyzeek</a></li>
+          <li><a href="sources.html" aria-current="page">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="container hero-inner">
+        <div>
+          <h2 id="title">Sources & Attributions</h2>
+          <p class="muted">Primary references and media attributions used in this educational project.</p>
+        </div>
+        <img src="assets/school/meyzeek_crest.png" alt="Meyzeek crest">
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="sources-title">
+      <div class="container">
+        <h3 id="sources-title">Citations</h3>
+        <div class="grid cards sources" role="list">
+          <!-- Albert E. Meyzeek bio -->
+          <article class="card" role="listitem">
+            <h4>Albert E. Meyzeek (Biography)</h4>
+            <p>
+              Kentucky Center for African American Heritage —
+              <a href="https://kcaah.org/videos/albert-meyzeek/" target="_blank" rel="noopener">“Albert E. Meyzeek.”</a>
+            </p>
+            <p class="muted">Summary used for educational context on <a href="albert.html">albert.html</a>.</p>
+          </article>
+
+          <!-- School images -->
+          <article class="card" role="listitem">
+            <h4>School Images (Photos & Graphics)</h4>
+            <p>
+              Jefferson County Public Schools (JCPS) / Meyzeek Middle School site and live feeds.  
+              Sample assets: PTSA graphics, Science Olympiad photos, yearbook poster, media interview stills.
+            </p>
+            <p class="muted">Used under school communications context for educational/noncommercial TSA entry.</p>
+          </article>
+
+          <!-- Map -->
+          <article class="card" role="listitem">
+            <h4>Map</h4>
+            <p>
+              Google Maps Embed for “Meyzeek Middle School, Louisville, KY”.  
+              <a href="https://www.google.com/maps" target="_blank" rel="noopener">maps.google.com</a>
+            </p>
+            <p class="muted">Map data © Google; used with standard embed.</p>
+          </article>
+
+          <!-- Fonts -->
+          <article class="card" role="listitem">
+            <h4>Fonts</h4>
+            <p>
+              Google Fonts — <a href="https://fonts.google.com/specimen/Poppins" target="_blank" rel="noopener">Poppins</a>
+            </p>
+            <p class="muted">Licensed under the SIL Open Font License.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="muted">If you are the rights holder of any media and would like attribution adjusted, please contact the site team listed on the About section.</p>
+        <p><a class="btn" href="index.html">← Back to the main site</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="yearNow"></span> Meyzeek Community Story • Built for TSA</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', ()=>{
+      const open = menu.classList.toggle('show');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>
